@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 import { SITE_URL } from '@/lib/negocio'
+import { PUBLICO_CON_FOTOS } from '@/lib/vehiculos-publicos'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let vehiculos: MetadataRoute.Sitemap = []
   try {
     const activos = await prisma.vehiculo.findMany({
-      where: { activo: true },
+      where: PUBLICO_CON_FOTOS,
       select: { id: true, createdAt: true },
     })
     vehiculos = activos.map((v) => ({

@@ -74,7 +74,9 @@ export async function GET(request: NextRequest) {
         combustible: v.combustible,
         descripcion: v.descripcion || '',
         destacado: v.destacado,
-        urlDetalle: `${SITE_URL}/catalogo/${v.id}`,
+        // Sin fotos la ficha da 404 (está oculta en la web) → el bot no debe mandar el link
+        tieneFotos: imagenes.length > 0,
+        urlDetalle: imagenes.length > 0 ? `${SITE_URL}/catalogo/${v.id}` : null,
         imagenPrincipal: imagenes[0] || null,
         imagenes: imagenes,
       }

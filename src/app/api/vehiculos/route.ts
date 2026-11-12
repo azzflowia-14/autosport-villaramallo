@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
+import { SIN_FOTOS } from '@/lib/vehiculos-publicos'
 
 const vehiculoSchema = z.object({
   marca: z.string().min(1),
@@ -41,7 +42,9 @@ export async function GET(request: NextRequest) {
     if (searchParams.get('precioMax')) where.precio = { lte: parseFloat(searchParams.get('precioMax')!) }
     if (searchParams.get('anioMin')) where.anio = { gte: parseInt(searchParams.get('anioMin')!) }
     if (searchParams.get('destacado') === 'true') where.destacado = true
+    // all=true lo usa el admin (trae todo); el público (simulador de financiación) solo ve los que tienen fotos
     if (searchParams.get('all') === 'true') delete where.activo
+    else where.imagenes = { notIn: SIN_FOTOS }
 
     const vehiculos = await prisma.vehiculo.findMany({
       where,

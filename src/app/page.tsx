@@ -4,13 +4,14 @@ import { prisma } from '@/lib/prisma'
 import { VehiculoCard } from '@/components/VehiculoCard'
 import { Button } from '@/components/ui/Button'
 import { NEGOCIO, waLink } from '@/lib/negocio'
+import { PUBLICO_CON_FOTOS } from '@/lib/vehiculos-publicos'
 
 // Forzar renderizado dinámico (no estático)
 export const dynamic = 'force-dynamic'
 
 async function getVehiculosDestacados() {
   return prisma.vehiculo.findMany({
-    where: { destacado: true, activo: true },
+    where: { ...PUBLICO_CON_FOTOS, destacado: true },
     take: 4,
     orderBy: { createdAt: 'desc' },
   })
@@ -18,7 +19,7 @@ async function getVehiculosDestacados() {
 
 async function getVehiculos0KM() {
   return prisma.vehiculo.findMany({
-    where: { estado: 'nuevo', activo: true },
+    where: { ...PUBLICO_CON_FOTOS, estado: 'nuevo' },
     take: 4,
     orderBy: { createdAt: 'desc' },
   })
@@ -26,7 +27,7 @@ async function getVehiculos0KM() {
 
 async function getVehiculosUsados() {
   return prisma.vehiculo.findMany({
-    where: { estado: 'usado', activo: true },
+    where: { ...PUBLICO_CON_FOTOS, estado: 'usado' },
     take: 4,
     orderBy: { createdAt: 'desc' },
   })
