@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { VehiculoCard } from '@/components/VehiculoCard'
 import { FiltrosCatalogo } from '@/components/FiltrosCatalogo'
+import { PRECIO_MINIMO_ARS } from '@/lib/utils'
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 
@@ -30,7 +31,7 @@ async function getVehiculos(searchParams: SearchParams) {
   if (searchParams.estado) where.estado = searchParams.estado
   if (searchParams.transmision) where.transmision = searchParams.transmision
   if (searchParams.combustible) where.combustible = searchParams.combustible
-  if (searchParams.precioMax) where.precio = { lte: parseFloat(searchParams.precioMax) }
+  if (searchParams.precioMax) where.precio = { gte: PRECIO_MINIMO_ARS, lte: parseFloat(searchParams.precioMax) }
   if (searchParams.anioMin) where.anio = { gte: parseInt(searchParams.anioMin) }
 
   return prisma.vehiculo.findMany({

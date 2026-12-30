@@ -1,0 +1,7 @@
+/fotos-*
+/.impeccable
+/scripts/ajuste-*
+/scripts/fotos-*
+.env*
+node_modules
+.next

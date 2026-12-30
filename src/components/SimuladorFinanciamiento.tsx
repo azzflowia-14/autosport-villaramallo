@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
-import { formatPrice } from '@/lib/utils'
+import { formatPrice, PRECIO_MINIMO_ARS } from '@/lib/utils'
 
 interface Vehiculo {
   id: number
@@ -82,7 +82,8 @@ export function SimuladorFinanciamiento() {
         const response = await fetch('/api/vehiculos')
         if (response.ok) {
           const data = await response.json()
-          setVehiculos(data.filter((v: Vehiculo & { activo: boolean }) => v.activo))
+          // Sin precio o en USD no se puede simular la financiación
+          setVehiculos(data.filter((v: Vehiculo & { activo: boolean }) => v.activo && v.precio >= PRECIO_MINIMO_ARS))
         }
       } catch (error) {
         console.error('Error fetching vehiculos:', error)

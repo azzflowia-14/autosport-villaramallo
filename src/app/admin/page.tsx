@@ -2,7 +2,7 @@ import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
-import { formatPrice } from '@/lib/utils'
+import { formatPrice, formatPricePublico } from '@/lib/utils'
 
 async function getStats() {
   const [
@@ -297,7 +297,7 @@ export default async function AdminDashboard() {
                     <p className="text-sm text-white truncate">{v.marca} {v.modelo} {v.anio}</p>
                     <p className="text-xs text-gray-500">{new Date(v.fechaIngreso).toLocaleDateString('es-AR')}</p>
                   </div>
-                  <p className="text-sm font-medium text-green-400">{formatPrice(v.precio)}</p>
+                  <p className="text-sm font-medium text-green-400">{formatPricePublico(v.precio)}</p>
                 </div>
               )
             })}
@@ -324,7 +324,7 @@ export default async function AdminDashboard() {
                   <p className="text-xs text-gray-500">{v.fechaVenta ? new Date(v.fechaVenta).toLocaleDateString('es-AR') : ''}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-medium text-white">{formatPrice(v.precio)}</p>
+                  <p className="text-sm font-medium text-white">{formatPricePublico(v.precio)}</p>
                   {v.costoCompra && v.costoCompra > 0 && (
                     <p className={`text-xs ${v.precio > v.costoCompra ? 'text-green-400' : 'text-red-400'}`}>
                       {((v.precio - v.costoCompra) / v.costoCompra * 100).toFixed(1)}% margen

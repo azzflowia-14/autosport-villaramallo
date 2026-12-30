@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { formatPrice } from '@/lib/utils'
+import { esPrecioUSD, formatPricePublico } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
 import { GaleriaVehiculo } from '@/components/GaleriaVehiculo'
 import { VehiculoCard } from '@/components/VehiculoCard'
@@ -50,7 +50,7 @@ export async function generateMetadata({
   if (!vehiculo) return {}
 
   const titulo = `${vehiculo.marca} ${vehiculo.modelo} ${vehiculo.anio}`
-  const descripcion = `${titulo} · ${formatPrice(vehiculo.precio)}. ${NEGOCIO.nombre}, ${NEGOCIO.localidad}.`
+  const descripcion = `${titulo} · ${formatPricePublico(vehiculo.precio)}. ${NEGOCIO.nombre}, ${NEGOCIO.localidad}.`
   const imagenes = parseImagenes(vehiculo.imagenes)
 
   return {
@@ -111,8 +111,8 @@ export default async function VehiculoDetallePage({
     image: imagenes,
     offers: {
       '@type': 'Offer',
-      price: vehiculo.precio,
-      priceCurrency: 'ARS',
+      // Sin precio cargado no se informa price (0 saldría como gratis en Google)
+      ...(vehiculo.precio > 0 && { price: vehiculo.precio, priceCurrency: esPrecioUSD(vehiculo.precio) ? 'USD' : 'ARS' }),
       availability: 'https://schema.org/InStock',
       seller: { '@type': 'AutoDealer', name: NEGOCIO.nombre },
     },
@@ -158,7 +158,7 @@ export default async function VehiculoDetallePage({
           </div>
 
           <p className="text-4xl font-bold text-autosport-red mb-6">
-            {formatPrice(vehiculo.precio)}
+            {formatPricePublico(vehiculo.precio)}
           </p>
 
           {vehiculo.descripcion && (

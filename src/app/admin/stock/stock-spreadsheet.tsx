@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react'
 import Link from 'next/link'
-import { formatPrice, calcularDiasEnStock, estadosStock } from '@/lib/utils'
+import { formatPrice, formatPricePublico, calcularDiasEnStock, estadosStock } from '@/lib/utils'
 
 interface Vehiculo {
   id: number
@@ -498,7 +498,7 @@ export default function StockSpreadsheet({ initialData, config }: Props) {
                           </div>
                         </div>
                         <div className="mt-2 flex items-center justify-between">
-                          <span className="text-sm font-semibold text-green-400">{formatPrice(v.precio)}</span>
+                          <span className="text-sm font-semibold text-green-400">{formatPricePublico(v.precio)}</span>
                           <span className={`text-xs ${dias > 45 ? 'text-red-400' : 'text-gray-500'}`}>{dias}d</span>
                         </div>
                         {v.clienteNombre && col === 'reservado' && (

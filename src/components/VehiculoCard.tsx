@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { formatPrice } from '@/lib/utils'
+import { formatPricePublico } from '@/lib/utils'
 import { waLinkVehiculo } from '@/lib/negocio'
 import { Card } from './ui/Card'
 
@@ -94,7 +94,7 @@ export function VehiculoCard({ vehiculo }: VehiculoCardProps) {
 
         <div className="flex flex-col gap-3 pt-3 border-t border-dark-600">
           <p className="text-xl font-black text-autosport-red">
-            {formatPrice(vehiculo.precio)}
+            {formatPricePublico(vehiculo.precio)}
           </p>
           <div className="flex gap-2">
             <Link

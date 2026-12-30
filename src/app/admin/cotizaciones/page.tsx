@@ -1,7 +1,7 @@
 import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
-import { formatPrice } from '@/lib/utils'
+import { formatPrice, formatPricePublico } from '@/lib/utils'
 import { MarkAsReadButton } from './MarkAsReadButton'
 import { CotizacionesTabs } from './CotizacionesTabs'
 import Image from 'next/image'
@@ -70,7 +70,7 @@ export default async function CotizacionesPage() {
                   </div>
                   <div className="bg-dark-700 rounded-lg p-3 mb-3">
                     <p className="text-sm font-medium text-white">{cotizacion.vehiculo.marca} {cotizacion.vehiculo.modelo}</p>
-                    <p className="text-sm text-gray-300">{formatPrice(cotizacion.vehiculo.precio)}</p>
+                    <p className="text-sm text-gray-300">{formatPricePublico(cotizacion.vehiculo.precio)}</p>
                   </div>
                   {cotizacion.mensaje && (
                     <p className="text-sm text-gray-300 mb-3 line-clamp-2">{cotizacion.mensaje}</p>
@@ -128,7 +128,7 @@ export default async function CotizacionesPage() {
                         </td>
                         <td className="px-6 py-4">
                           <p className="text-white">{cotizacion.vehiculo.marca} {cotizacion.vehiculo.modelo}</p>
-                          <p className="text-sm text-gray-400">{formatPrice(cotizacion.vehiculo.precio)}</p>
+                          <p className="text-sm text-gray-400">{formatPricePublico(cotizacion.vehiculo.precio)}</p>
                         </td>
                         <td className="px-6 py-4">
                           <p className="text-sm text-gray-300 max-w-xs truncate">

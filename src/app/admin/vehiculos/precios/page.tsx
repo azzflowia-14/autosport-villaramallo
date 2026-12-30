@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { formatPrice, formatKilometraje } from '@/lib/utils'
+import { formatPricePublico, formatKilometraje } from '@/lib/utils'
 
 interface Vehiculo {
   id: number
@@ -216,7 +216,7 @@ export default function PreciosPage() {
                   </div>
                   {isEdited && (
                     <p className="text-xs text-gray-500 mt-1">
-                      Antes: {formatPrice(v.precio)}
+                      Antes: {formatPricePublico(v.precio)}
                     </p>
                   )}
                 </div>
@@ -287,7 +287,7 @@ export default function PreciosPage() {
                         <p
                           className={`font-medium ${isEdited ? 'text-gray-500 line-through' : 'text-white'}`}
                         >
-                          {formatPrice(v.precio)}
+                          {formatPricePublico(v.precio)}
                         </p>
                       </td>
                       <td className="px-6 py-3">

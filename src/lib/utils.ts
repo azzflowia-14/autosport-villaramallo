@@ -7,6 +7,19 @@ export function formatPrice(price: number): string {
   }).format(price)
 }
 
+// Precio 0 = sin precio cargado: al público se le muestra "Consultar precio"
+// Precio menor al umbral = USD (ej: 23900). Aplica solo al precio del auto, no a cuotas ni entregas.
+export const PRECIO_MINIMO_ARS = 1000000
+
+export function esPrecioUSD(price: number): boolean {
+  return price > 0 && price < PRECIO_MINIMO_ARS
+}
+
+export function formatPricePublico(price: number): string {
+  if (price <= 0) return 'Consultar precio'
+  return esPrecioUSD(price) ? `USD ${new Intl.NumberFormat('es-AR').format(price)}` : formatPrice(price)
+}
+
 export function formatKilometraje(km: number): string {
   return new Intl.NumberFormat('es-AR').format(km) + ' km'
 }
@@ -48,7 +61,7 @@ export const combustibles = [
 export const marcas = [
   'Alfa Romeo', 'Audi', 'BMW', 'BYD', 'Chevrolet',
   'Citroën', 'Dodge', 'Ducati', 'Fiat', 'Ford', 'Honda',
-  'Hyundai', 'Jeep', 'Kia', 'Mazda', 'Mercedes-Benz',
+  'Hyundai', 'Jeep', 'Kia', 'Mazda', 'Mercedes-Benz', 'MG',
   'Nissan', 'Peugeot', 'RAM', 'Renault', 'Suzuki',
   'Toyota', 'Volkswagen', 'Volvo'
 ]

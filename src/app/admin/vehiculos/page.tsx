@@ -2,7 +2,7 @@ import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
-import { formatPrice, formatKilometraje } from '@/lib/utils'
+import { formatPricePublico, formatKilometraje } from '@/lib/utils'
 import { DeleteVehiculoButton } from './DeleteVehiculoButton'
 import { ExportarCSVButton } from './ExportarCSVButton'
 
@@ -81,7 +81,7 @@ export default async function VehiculosPage() {
                 </div>
               </div>
               <div className="flex justify-between items-center mb-3">
-                <p className="text-lg font-bold text-white">{formatPrice(vehiculo.precio)}</p>
+                <p className="text-lg font-bold text-white">{formatPricePublico(vehiculo.precio)}</p>
                 <p className="text-sm text-gray-400">{formatKilometraje(vehiculo.kilometraje)}</p>
               </div>
               <div className="flex gap-3 pt-3 border-t border-dark-600">
@@ -131,7 +131,7 @@ export default async function VehiculosPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <p className="text-white font-medium">{formatPrice(vehiculo.precio)}</p>
+                      <p className="text-white font-medium">{formatPricePublico(vehiculo.precio)}</p>
                     </td>
                     <td className="px-6 py-4">
                       <p className="text-gray-300">{formatKilometraje(vehiculo.kilometraje)}</p>

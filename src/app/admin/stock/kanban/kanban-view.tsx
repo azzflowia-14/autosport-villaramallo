@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { formatPrice, calcularDiasEnStock } from '@/lib/utils'
+import { formatPrice, formatPricePublico, calcularDiasEnStock } from '@/lib/utils'
 
 interface Vehiculo {
   id: number
@@ -184,7 +184,7 @@ export default function KanbanView({ initialData }: Props) {
                         </div>
                       </div>
                       <div className="mt-2 flex items-center justify-between">
-                        <span className="text-sm font-semibold text-green-400">{formatPrice(v.precio)}</span>
+                        <span className="text-sm font-semibold text-green-400">{formatPricePublico(v.precio)}</span>
                         <span className={`text-xs ${dias > 45 ? 'text-red-400' : dias > 30 ? 'text-yellow-400' : 'text-gray-500'}`}>{dias}d</span>
                       </div>
                       {v.clienteNombre && col === 'reservado' && (
